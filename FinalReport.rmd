@@ -1,7 +1,7 @@
 ---
 title: "Aides Drug"
-author: "Put your name here!"
-date: "put the date here"
+author: "Daniel Barraza"
+date: "November 30"
 output: html_document
 ---
 
@@ -17,7 +17,16 @@ triUmp <-read.csv(file="triUmpsal.csv",header=TRUE)
 
 A new  preventative aides drug (triUmpsal) is under test in clinical trials. Consider only the females, does this drug seem effective?  Hint - use dplyr to obtain that subpopulation with the filter command.
 
+Using triUmp data, can we determine whether triUmpsal drug is effective for females.   
+
+$H_0$ The treatment is not effective for females.    
+$H_A$ The treatment is effective for females.  
+
+
 # Methods
+
+Treatment is categorical   
+Infected is categorical   
 
 <!--Decide on your methods:  use "variable analysis" or other appropriate descriptors.  Make sure to choose at least one graphical method and at least one numerical method. Discuss what data manipulations may be needed for example subsetting or other binning procedures and what sort of graphical displays and inferential tools will be used!-->
 
