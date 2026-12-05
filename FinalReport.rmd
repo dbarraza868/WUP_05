@@ -24,8 +24,8 @@ A new  preventative aides drug (triUmpsal) is under test in clinical trials. Con
 
 Using triUmp_females data, can we determine whether triUmpsal drug is effective for females.   
 
-$H_0$ The treatment is not effective for females.    
-$H_A$ The treatment is effective for females.  
+$H_0$ The preventative AIDS drug (triUmpsal) has no effect on whether or not females contract AIDS.    
+$H_A$ The preventative AIDS drug (triUmpsal) has an effect on whether or not females contract AIDS.  
 
 
 # Methods
@@ -47,11 +47,11 @@ Infected is categorical
 
 
 ```{r}
-barchartGC(~infected + treatment, data=triUmp_females)
-barchartGC(~infected + treatment, data=triUmp_females, type="percent")
+barchartGC(~treatment + infected, data=triUmp_females)
+barchartGC(~treatment + infected, data=triUmp_females, type="percent")
 ```
 
- The graph suggests that those with Aids are more likely to receive the real drug rather than a placebo than those without Aids.  
+ The graph chart shows the proportion of females who contracted AIDS versus those who remained uninfected within each treatment group. Visually, the blue bar representing AIDS cases is slightly taller in the drug group (about 3.7%) than in the placebo group (about 2.4%), indicating that the drug did not reduce the rate of infection among females.  
 
 ### Numerical Descriptive Results
 
@@ -63,7 +63,7 @@ rowPerc(table1)
 colPerc(table1)
 ```
 
-The numerical summary shows that 59% of females with aids received the real drug, while 41% of females with Aids received a placebo. it also shows that 48% of females without aids received the real drug, which is less than 10 than those with aids.  
+Among the females in the study, 3.7% of those who received the drug contracted AIDS, while 96.3% remained uninfected. In comparison, 2.4% of females in the placebo group contracted AIDS, while 97.6% remained uninfected. Additionally, looking at everyone who contracted AIDS, 59% were in the drug group and 41% were in the placebo group.   
 
 ## Inferential Results
 
@@ -75,9 +75,7 @@ chisqtestGC(table1)
 fisher.test(table1)
 ```
 
-The P-value is 0.00006596, which is less than 0.05. This means that we reject the null hypothesis.   
-
-We conclude that the triUmpsal drug is effective for females. 
+The Chi-Square test p = 0.0001 and Fisher's Exact test p = 0.000066 both give p-values well below 0.05, so we reject the null hypothesis. However, looking at the numerical results, the drug was not effective at preventing AIDS in females—in fact, it had the opposite effect. Females in the drug group contracted AIDS at a higher rate (3.7%, or 59% of all infected females) compared to females in the placebo group (2.4%, or 41% of all infected females), with an odds ratio of 1.54. Therefore, this vaccine/drug does not prevent AIDS in females and should not be recommended for them.    
 
 # Discussion and Conclusion
 
@@ -85,4 +83,4 @@ We conclude that the triUmpsal drug is effective for females.
 
 To answer the question can we determine whether triUmpsal drug is effective for females.  
 
-We reject the null hypothesis and conclude that the triUmpsal drug is effective for females. The graphical summary shows that females with Aids are more likely to receive the actual drug rather than a placebo. Furthermore the odds ratio is 1.54.  
+We tested whether the drug treatment was effective at preventing AIDS among females. Both the bar charts and numerical summaries show that females who received the drug contracted AIDS at a higher rate 3.7%, more than females who received the placebo 2.4%, meaning 59% of all infected females were in the drug group compared to 41% in the placebo group. Inferential testing via the Chi-Square test p = 0.0001 and Fisher's Exact test p = 0.000066 yields p-values well below 0.05, leading us to reject the null hypothesis that there is no difference between the treatments. However, because the odds ratio is 1.54—indicating that females taking the drug had significantly higher odds of contracting AIDS than those taking the placebo—the treatment is not effective at preventing AIDS in females and should not be recommended for them.  
